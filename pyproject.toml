@@ -2,6 +2,7 @@
 name = "agensi-forge"
 version = "0.1.0"
 description = "CLI para crear, validar y empaquetar Skills del marketplace Agensi.io"
+readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Pablo Mereles", email = "pablo_sebas@hotmail.com" }]
 dependencies = [
