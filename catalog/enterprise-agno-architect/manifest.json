@@ -1,0 +1,12 @@
+{
+  "name": "enterprise-agno-architect",
+  "version": "1.0.0",
+  "price": 99,
+  "tags": ["agno", "b2b", "architecture", "sdd"],
+  "github_url": "https://github.com/polsebas/Agentes_IA",
+  "linkedin_url": "https://linkedin.com/in/pablomereles",
+  "shared_references": [
+    "cognitive_architecture.md",
+    "agno_environment.md"
+  ]
+}
