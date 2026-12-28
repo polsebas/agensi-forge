@@ -81,10 +81,10 @@ def render_footer(validated: ValidatedSkill) -> str:
         "",
         "---",
         "",
-        "## Sigamos la conversación",
+        "## Continue the conversation",
         "",
-        "Si esta skill te sirvió para bajar un agente a producción, hablemos. "
-        "Acompaño a equipos B2B a diseñar agentes con Agno, contratos claros y control humano.",
+        "If this skill helped you ship an agent to production, get in touch. "
+        "I help B2B teams design Agno agents with clear contracts and human control.",
         "",
     ]
     if manifest.author_name:

@@ -1,19 +1,19 @@
-"""Checklist operativa de la skill enterprise-agno-architect."""
+"""Operational checklist for the enterprise-agno-architect skill."""
 
 from __future__ import annotations
 
 CHECKS = (
-    "Objetivo del agente y usuario B2B",
-    "Bucle PRAO con punto de observación",
-    "Human-in-the-loop en decisiones irreversibles",
-    "SQL frente a RAG justificado",
-    "Contratos Pydantic y temperatura 0.0",
-    "Escenario BDD afirmable con un test",
+    "Agent objective and B2B user",
+    "PRAO loop with an observe step",
+    "Human-in-the-Loop on irreversible decisions",
+    "SQL versus RAG, justified",
+    "Pydantic contracts and temperature 0.0",
+    "BDD scenario that a test can assert",
 )
 
 
 def main() -> None:
-    print("Checklist Enterprise Agno Architect")
+    print("Enterprise Agno Architect checklist")
     for index, item in enumerate(CHECKS, start=1):
         print(f"{index}. {item}")
 

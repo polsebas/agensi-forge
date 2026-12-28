@@ -1,38 +1,38 @@
-# Arquitectura cognitiva
+# Cognitive Architecture
 
-Guía maestra del **qué**. Definí el comportamiento del agente antes de elegir framework, modelos o carpetas.
+Master guide for the **what**. Define agent behavior before you choose a framework, models, or folders.
 
-## Bucle PRAO
+## PRAO Loop
 
-Todo agente enterprise cierra cada turno con cuatro pasos visibles:
+Every enterprise agent closes each turn with four visible steps:
 
-1. **Planificar.** Reescribí el pedido en un objetivo verificable, las restricciones y las herramientas permitidas. Si el objetivo es ambiguo, preguntá antes de actuar.
-2. **Razonar.** Elegí un camino y justificá por qué los demás quedan afuera. El razonamiento queda en el contrato de salida, no en texto libre escondido.
-3. **Actuar.** Ejecutá una sola herramienta por vez, con argumentos validados. No encadenes efectos irreversibles en el mismo paso.
-4. **Observar.** Contrastá el resultado contra el objetivo. Si no alcanza, volvé a planificar con la evidencia nueva. Si alcanza, cerrá.
+1. **Plan.** Rewrite the request as a verifiable objective, the constraints, and the allowed tools. If the objective is ambiguous, ask before you act.
+2. **Reason.** Choose one path and justify why the others stay out. Keep the reasoning in the output contract, not in hidden free text.
+3. **Act.** Execute one tool at a time, with validated arguments. Do not chain irreversible effects in the same step.
+4. **Observe.** Compare the result against the objective. If it falls short, plan again with the new evidence. If it meets the objective, close.
 
-Un turno que no puede observar no está listo para producción.
+A turn that cannot observe is not ready for production.
 
-## Human-in-the-loop
+## Human-in-the-Loop
 
-Pará y pedí confirmación humana cuando pase cualquiera de estas cosas:
+Stop and request human confirmation when any of these conditions hold:
 
-- el paso escribe, borra, paga, envía un mensaje o cambia permisos;
-- la confianza en la fuente es baja o hay dos fuentes que se contradicen;
-- el pedido se sale del alcance declarado de la skill.
+- the step writes, deletes, pays, sends a message, or changes permissions;
+- source confidence is low, or two sources contradict each other;
+- the request leaves the declared scope of the skill.
 
-La confirmación tiene que mostrar qué va a pasar, sobre qué datos y cómo se revierte.
+The confirmation must show what will happen, which data it touches, and how to reverse it.
 
-## SQL frente a RAG
+## SQL versus RAG
 
-| Situación | Elegí | Por qué |
+| Situation | Choose | Why |
 | --- | --- | --- |
-| La respuesta es un número, un estado o un filtro exacto sobre datos operativos | SQL | Es auditable, repetible y no inventa filas |
-| La pregunta mezcla documentos, políticas o texto sin esquema | RAG | El conocimiento está en prosa y hay que citar la fuente |
-| Hacen falta las dos cosas | SQL para los hechos y RAG para el contexto | No uses el vector store como si fuera una base transaccional |
+| The answer is a number, a status, or an exact filter over operational data | SQL | Auditable, repeatable, and does not invent rows |
+| The question mixes documents, policies, or unstructured text | RAG | The knowledge lives in prose. Cite the source |
+| Both are required | SQL for facts and RAG for context | Do not treat the vector store as a transactional database |
 
-No mandes a un retriever una pregunta que una consulta resuelve.
+Do not send a retriever a question that a query resolves.
 
-## Cierre
+## Close
 
-El diseño queda cerrado cuando se puede decir, en una página: objetivo, bucle PRAO, puntos de control humano y si los hechos salen de SQL, de RAG o de los dos.
+Close the design when one page can state: objective, PRAO loop, Human-in-the-Loop checkpoints, and whether facts come from SQL, RAG, or both.

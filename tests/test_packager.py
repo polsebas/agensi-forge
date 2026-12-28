@@ -286,8 +286,8 @@ def test_semilla_real_enterprise_agno_architect(tmp_path: Path) -> None:
         assert "https://linkedin.com/in/pablomereles" in compiled
         cognitive = bundle.read("references/cognitive_architecture.md").decode("utf-8")
         agno = bundle.read("references/agno_environment.md").decode("utf-8")
-        assert "Bucle PRAO" in cognitive
-        assert "Temperatura 0.0" in agno
+        assert "PRAO Loop" in cognitive
+        assert "Temperature 0.0" in agno
         assert "references/enterprise_delivery.md" in names
         assert "scripts/checklist.py" in names
         assert "references/bdd_spec_template.md" not in names

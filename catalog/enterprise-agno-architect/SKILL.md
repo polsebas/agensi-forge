@@ -1,20 +1,20 @@
 ---
 name: enterprise-agno-architect
-description: "Diseñá agentes enterprise con Agno usando el Sistema de Documentación Dual: arquitectura PRAO, HitL y el stack async de producción."
+description: "Design enterprise Agno agents with the Dual Documentation System: PRAO architecture, Human-in-the-Loop, and the production async stack."
 ---
 
 # Enterprise Agno Architect
 
-Usá esta skill cuando haya que diseñar, revisar o empaquetar un agente de producción sobre Agno.
+Use this skill to design, review, or package a production agent on Agno.
 
-## Cómo trabajar
+## How to work
 
-1. Leé `references/cognitive_architecture.md` para fijar el **qué**: bucle PRAO, puntos de Human-in-the-Loop y cuándo conviene SQL frente a RAG.
-2. Leé `references/agno_environment.md` para fijar el **cómo**: Agno, FastAPI async, modelos Pydantic y temperatura 0.0.
-3. Completá `references/enterprise_delivery.md` antes de dar por cerrado el diseño.
-4. Si hace falta una spec nueva, partí de la plantilla Given/When/Then. No la inyectes en este paquete salvo que el manifest la declare.
-5. No inventes secretos, no copies archivos de entorno y no metas código de otro producto en el prompt.
+1. Read `references/cognitive_architecture.md` to fix the **what**: the PRAO loop, Human-in-the-Loop checkpoints, and when SQL is the right choice over RAG.
+2. Read `references/agno_environment.md` to fix the **how**: Agno, FastAPI async, Pydantic models, and temperature 0.0.
+3. Complete `references/enterprise_delivery.md` before you close the design.
+4. If a new spec is required, start from the Given/When/Then template. Inject that template into this package only when the manifest declares it.
+5. Do not invent secrets, do not copy environment files, and do not place another product's code in the Prompt.
 
-## Entregable
+## Deliverable
 
-Devolvé una propuesta con: objetivo del agente, herramientas, contratos Pydantic, puntos de control humano y un escenario BDD Given/When/Then.
+Return a proposal with: agent objective, tools, Pydantic contracts, Human-in-the-Loop checkpoints, and a BDD Given/When/Then scenario.

@@ -1,10 +1,10 @@
-# Entrega enterprise
+# Enterprise Delivery
 
-Checklist propia de esta skill. Las guías maestras viven en las referencias inyectadas; esto es el cierre del diseño.
+Skill-specific checklist. The master guides live in the injected references. Use this list to close the design.
 
-- [ ] El objetivo cabe en una frase y tiene un usuario B2B identificable.
-- [ ] El bucle PRAO tiene un punto de observación explícito.
-- [ ] Los pasos irreversibles pasan por Human-in-the-Loop.
-- [ ] Está justificado si los hechos salen de SQL, de RAG o de los dos.
-- [ ] Entradas y salidas son modelos Pydantic, con temperatura 0.0 en producción.
-- [ ] Hay un escenario BDD que un test puede afirmar sin leer código privado.
+- [ ] State the objective in one sentence and name the B2B user.
+- [ ] Give the PRAO loop an explicit observe step.
+- [ ] Route irreversible steps through Human-in-the-Loop.
+- [ ] Justify whether facts come from SQL, RAG, or both.
+- [ ] Model inputs and outputs with Pydantic, and set temperature to 0.0 in production.
+- [ ] Write a BDD scenario that a test can assert without reading private code.

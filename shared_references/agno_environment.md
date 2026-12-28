@@ -1,37 +1,37 @@
-# Entorno Agno
+# Agno Environment
 
-Guía maestra del **cómo**. El comportamiento definido en la arquitectura cognitiva se implementa con este stack.
+Master guide for the **how**. Implement the behavior defined in the cognitive architecture with this stack.
 
 ## Agno
 
-- Un agente, una responsabilidad. Si aparecen dos objetivos, partí en dos agentes y un coordinador.
-- Las herramientas son funciones chicas, con docstring operativo y argumentos tipados.
-- El system prompt cita estas guías. No copies políticas de otro producto adentro del prompt.
+- Assign one agent one responsibility. If two objectives appear, split them into two agents and a coordinator.
+- Keep tools small, with an operational docstring and typed arguments.
+- Cite these guides from the system Prompt. Do not copy another product's policies into the Prompt.
 
 ## FastAPI async
 
-- El endpoint que dispara al agente es `async` y no bloquea el event loop con I/O sincrónico.
-- El límite de tiempo y el identificador de corrida viajan en el request, no en variables globales.
-- Los errores de dominio se traducen a respuestas HTTP explícitas. Un 200 con texto de error no es un contrato.
+- Make the endpoint that starts the agent `async`. Do not block the event loop with synchronous I/O.
+- Pass the time limit and the run identifier in the request, not in global variables.
+- Map domain errors to explicit HTTP responses. A 200 with error text is not a contract.
 
 ## Pydantic
 
-- Cada entrada y cada salida del agente es un modelo Pydantic v2.
-- Validá en el borde. Adentro del agente no reparsees diccionarios sueltos.
-- Los campos opcionales tienen default explícito. Un campo ausente y un campo vacío no significan lo mismo.
+- Model every agent input and output as a Pydantic v2 model.
+- Validate at the boundary. Do not reparse loose dictionaries inside the agent.
+- Give optional fields an explicit default. A missing field and an empty field do not mean the same thing.
 
-## Temperatura 0.0
+## Temperature 0.0
 
-- En producción la temperatura queda en `0.0`. Buscamos repetibilidad, no variación creativa.
-- Si un caso de uso necesita prosa variable, aislalo en un paso que no decida acciones.
-- Registrá modelo, temperatura y versión del prompt en el resultado de la corrida.
+- Set temperature to `0.0` in production. Enforce repeatability.
+- If a use case needs variable prose, isolate it in a step that does not decide actions.
+- Record model, temperature, and Prompt version in the run result.
 
-## Layout mínimo
+## Minimum layout
 
 ```text
 app/
 ├── main.py            # FastAPI async
-├── agents/            # definición Agno
-├── contracts/         # modelos Pydantic
-└── tools/             # herramientas con efectos acotados
+├── agents/            # Agno definitions
+├── contracts/         # Pydantic models
+└── tools/             # tools with bounded effects
 ```
